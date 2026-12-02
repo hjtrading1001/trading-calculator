@@ -758,7 +758,8 @@
       if (hero) hero.classList.remove('is-gain', 'is-loss');
       var bad = [];
       (r.errors || []).forEach(function (k) { bad = bad.concat(PS_FIELDS[k] || []); });
-      markInvalid(PS_ALL, bad);
+      /* nothing typed yet: ask for input instead of flagging empty fields red */
+      markInvalid(PS_ALL, r.empty ? [] : bad);
       setMsg('ps-msg', r.empty ? t('msg.enterPosition') : t(r.errors[0]), r.empty ? null : 'is-error');
       var wrap = $('ps-rr-wrap');
       if (wrap) wrap.hidden = true;
@@ -982,7 +983,7 @@
       if (hero) hero.classList.remove('is-gain', 'is-loss');
       var bad = [];
       (r.errors || []).forEach(function (k) { bad = bad.concat(PN_FIELDS[k] || []); });
-      markInvalid(PN_ALL, bad);
+      markInvalid(PN_ALL, r.empty ? [] : bad);
       setMsg('pn-msg', r.empty ? t('msg.enterPnl') : t(r.errors[0]), r.empty ? null : 'is-error');
       return;
     }
