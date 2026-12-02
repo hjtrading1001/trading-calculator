@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="ko" data-default-lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>물타기 계산기 · 평단가 계산기 — 주식·코인 포지션·손익</title>
+<meta name="description" content="주식·코인 물타기 계산기. 평단가(평균단가) 낮추기와 추매 후 새 평단가, 포지션 크기와 손익비, 수수료를 뺀 손익과 손익분기 가격을 브라우저에서 바로 계산합니다. 회원가입 없이 무료.">
+<meta name="keywords" content="물타기 계산기, 평단가 계산기, 코인 물타기 계산기, 주식 평단가 계산기, 평균단가 계산기, 추매 계산기, 평단가 낮추기, 포지션 크기 계산기, 손익 계산기, 수수료 계산기, 물타기 뜻, 해외주식 평단가, 비트코인 물타기">
+<meta name="author" content="TradeCalc">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0b1220">
+<link rel="canonical" href="https://hjtrading1001.github.io/trading-calculator/ko/">
+<link rel="alternate" hreflang="en" href="https://hjtrading1001.github.io/trading-calculator/">
+<link rel="alternate" hreflang="ko" href="https://hjtrading1001.github.io/trading-calculator/ko/">
+<link rel="alternate" hreflang="x-default" href="https://hjtrading1001.github.io/trading-calculator/">
+
+<!-- Open Graph / social preview. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TradeCalc">
+<meta property="og:title" content="물타기 계산기 · 평단가 계산기 — 주식·코인 포지션·손익">
+<meta property="og:description" content="물타기(추매) 후 새 평단가와 총 투자금, 리스크 기반 포지션 크기, 수수료를 뺀 손익과 손익분기 가격을 한 페이지에서 바로 계산합니다.">
+<meta property="og:url" content="https://hjtrading1001.github.io/trading-calculator/ko/">
+<meta property="og:image" content="https://hjtrading1001.github.io/trading-calculator/og-image.png">
+<meta property="og:image:alt" content="물타기(평단가)·포지션 크기·손익 계산기 화면">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="물타기 계산기 · 평단가 계산기 — 주식·코인 포지션·손익">
+<meta name="twitter:description" content="주식·코인 물타기 후 새 평단가, 포지션 크기, 수수료 반영 손익을 무료로 즉시 계산합니다.">
+<meta name="twitter:image" content="https://hjtrading1001.github.io/trading-calculator/og-image.png">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1220'/%3E%3Cpath d='M12 44l12-14 8 8 14-18' fill='none' stroke='%2334d399' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../style.css">
+
+<!-- Structured data: helps search engines show this as a free Korean web app + FAQ rich results. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "물타기 계산기 · 평단가 계산기 — TradeCalc",
+      "alternateName": "물타기 계산기",
+      "url": "https://hjtrading1001.github.io/trading-calculator/ko/",
+      "inLanguage": "ko",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any (web browser)",
+      "browserRequirements": "Requires JavaScript",
+      "description": "주식·코인 물타기(평단가) 계산기. 추매 후 새 평단가와 총 투자금, 리스크 기반 포지션 크기와 손익비, 수수료를 뺀 손익과 손익분기 가격을 브라우저에서 계산합니다.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "ko",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "물타기 뜻이 뭔가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "물타기는 주가가 내렸을 때 더 싸게 추가 매수해 평균 매입단가를 낮추는 것을 말합니다. 이미 잃은 손실이 없어지는 것은 아니고, 본전이 되는 가격이 내려갈 뿐입니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "엑셀 없이 쓸 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "네. 설치나 엑셀 수식 없이 브라우저에서 바로 계산됩니다. 회원가입도 필요 없고, 입력한 값은 이 브라우저에만 저장됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "물타기는 포지션을 개선하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "평균단가가 내려가므로 본전까지 오르는 데 필요한 상승폭이 줄어듭니다. 다만 이미 잃은 돈이 줄어드는 것은 아니고 노출은 커집니다. 자산을 보유한 이유가 여전히 유효할 때는 도움이 되지만, 손실을 피하려는 수단으로만 쓴다면 위험합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "한 번의 거래에 계좌의 몇 %를 걸어야 하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "보통 한 거래당 계좌의 0.5~2%를 걸어요. 10%씩 걸면 연속 손실 몇 번으로 회복이 어려워지기 때문입니다. 정답은 전략의 승률과 감당할 수 있는 손실 폭에 따라 달라지니, 기본값은 출발점으로만 보세요." }
+        },
+        {
+          "@type": "Question",
+          "name": "포지션 금액이 계좌 잔고보다 큰 이유는 무엇인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "손절 폭이 좁으면 적은 리스크로 큰 포지션을 보유할 수 있습니다. 포지션 금액이 잔고보다 크다면 마진이나 레버리지가 필요하고, 손절가를 뚫고 급하게 움직이면 계획한 금액보다 더 잃을 수 있습니다. 계산기는 포지션을 잔고의 배수로 보여줘 레버리지가 눈에 보이게 합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "손익 계산기에서 수수료는 어떻게 적용되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "증권사가 매수와 매도 양쪽에 수수료를 받는다면(대부분) \"매수·매도 각각 부과\"를 고르세요. 수수료율이 매수 금액과 매도 금액에 각각 적용됩니다. 입력한 수수료가 왕복 합계라면 \"왕복 합계\"를 선택하면 되고, 이때는 매수·매도 금액의 평균에 적용됩니다. 고정 수수료와 스프레드는 포함되지 않습니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main" data-i18n="skip">계산기로 바로 가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../" aria-label="TradeCalc 홈">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+        <rect width="48" height="48" rx="12" fill="currentColor" opacity=".1"></rect>
+        <path d="M9 33l9-11 6 6 11-14" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+        <circle cx="35" cy="14" r="3" fill="currentColor"></circle>
+      </svg>
+      <span class="brand-name">TradeCalc</span>
+    </a>
+
+    <div class="lang-switch" role="group" aria-label="Language / 언어">
+      <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" lang="en">EN</button>
+      <button type="button" class="lang-btn is-active" data-lang="ko" aria-pressed="true" lang="ko">한국어</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero wrap">
+    <h1 data-i18n="hero.title">물타기 계산기 · 평단가 계산기</h1>
+    <p class="hero-sub" data-i18n="hero.sub">물타기(추매) 후 새 평단가, 리스크 기반 포지션 크기, 수수료를 뺀 손익과 손익분기 가격을 브라우저에서 바로 계산합니다. 무료이고 회원가입이 필요 없습니다.</p>
+    <ul class="badges">
+      <li data-i18n="hero.badge1">회원가입 없음</li>
+      <li data-i18n="hero.badge2">오프라인에서도 작동</li>
+      <li data-i18n="hero.badge3">데이터는 브라우저 밖으로 나가지 않음</li>
+    </ul>
+  </section>
+
+  <!-- ================= AD SLOT 1 (top) =================
+       Google AdSense: after your site is approved, paste your AdSense script in <head>
+       and uncomment the block below (replace data-ad-slot with your slot id).
+
+  <div class="wrap ad-slot">
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-XXXXXXXXXXXX"
+         data-ad-slot="0000000000"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+  ==================================================== -->
+
+  <div class="wrap">
+    <div class="tabs" role="tablist" aria-label="계산기 선택" data-i18n-aria="tabs.aria">
+      <button type="button" class="tab" role="tab" id="tab-position" aria-selected="false" aria-controls="panel-position" data-tab="position" tabindex="-1">
+        <span class="tab-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg>
+        </span>
+        <span data-i18n="tab.position">포지션 크기</span>
+      </button>
+      <button type="button" class="tab is-active" role="tab" id="tab-average" aria-selected="true" aria-controls="panel-average" data-tab="average">
+        <span class="tab-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/><path d="M8 6v12"/></svg>
+        </span>
+        <span data-i18n="tab.average">물타기</span>
+      </button>
+      <button type="button" class="tab" role="tab" id="tab-pnl" aria-selected="false" aria-controls="panel-pnl" data-tab="pnl" tabindex="-1">
+        <span class="tab-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 6.5c0-2-2.2-3-5-3s-5 1-5 3.2S9.4 9.6 12 10.3c2.8.8 5 1.9 5 4.2s-2.2 3.5-5 3.5-5-1.2-5-3.5"/></svg>
+        </span>
+        <span data-i18n="tab.pnl">손익 계산</span>
+      </button>
+    </div>
+
+    <!-- ==================== 1. POSITION SIZE ==================== -->
+    <section class="panel" id="panel-position" role="tabpanel" aria-labelledby="tab-position" tabindex="0" hidden>
+      <div class="panel-head">
+        <h2 data-i18n="pos.title">포지션 크기 · 손익비 계산</h2>
+        <p data-i18n="pos.sub">손절이 닿았을 때 내가 정한 금액만 잃도록 몇 주(몇 개)를 사야 하는지 계산합니다.</p>
+      </div>
+
+      <div class="layout">
+        <form class="card form" id="form-position" novalidate autocomplete="off">
+          <div class="segmented" role="group" aria-label="포지션 방향" data-i18n-aria="seg.direction">
+            <button type="button" class="seg is-active" data-dir-group="position" data-dir="long" aria-pressed="true" data-i18n="dir.long">롱(매수)</button>
+            <button type="button" class="seg" data-dir-group="position" data-dir="short" aria-pressed="false" data-i18n="dir.short">숏(매도)</button>
+          </div>
+
+          <div class="field">
+            <label for="ps-balance" data-i18n="f.balance">계좌 잔고</label>
+            <div class="input-wrap"><span class="affix pre">$</span>
+              <input id="ps-balance" data-calc="position" data-key="balance" type="text" inputmode="decimal" placeholder="10,000">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="ps-risk"><span data-i18n="f.riskPct">1회 리스크 비중</span> <span class="hint-inline" data-i18n="f.riskHint">보통 1~2%</span></label>
+            <div class="input-wrap"><span class="affix post">%</span>
+              <input id="ps-risk" data-calc="position" data-key="riskPct" type="text" inputmode="decimal" placeholder="1">
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="ps-entry" data-i18n="f.entry">진입가</label>
+              <div class="input-wrap"><span class="affix pre">$</span>
+                <input id="ps-entry" data-calc="position" data-key="entry" type="text" inputmode="decimal" placeholder="100.00">
+              </div>
+            </div>
+            <div class="field">
+              <label for="ps-stop" data-i18n="f.stop">손절가</label>
+              <div class="input-wrap"><span class="affix pre">$</span>
+                <input id="ps-stop" data-calc="position" data-key="stop" type="text" inputmode="decimal" placeholder="95.00">
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="ps-target"><span data-i18n="f.target">목표가</span> <span class="hint-inline" data-i18n="common.optional">선택</span></label>
+            <div class="input-wrap"><span class="affix pre">$</span>
+              <input id="ps-target" data-calc="position" data-key="target" type="text" inputmode="decimal" placeholder="115.00">
+            </div>
+          </div>
+
+          <div class="form-foot">
+            <button type="button" class="btn-ghost" data-reset="position" data-i18n="common.reset">초기화</button>
+          </div>
+        </form>
+
+        <aside class="card results" aria-live="polite">
+          <div class="result-hero">
+            <span class="rh-label" data-i18n="r.riskAmount">감수 금액</span>
+            <strong class="rh-value" id="ps-out-risk">—</strong>
+            <span class="rh-note" id="ps-out-risk-note"></span>
+          </div>
+
+          <dl class="result-rows">
+            <div><dt data-i18n="r.size">포지션 수량</dt><dd id="ps-out-size">—</dd></div>
+            <div><dt data-i18n="r.value">포지션 금액</dt><dd id="ps-out-value">—</dd></div>
+            <div><dt data-i18n="r.acctPct">계좌 대비 비중</dt><dd id="ps-out-pct">—</dd></div>
+            <div><dt data-i18n="r.rr">손익비 (R:R)</dt><dd id="ps-out-rr">—</dd></div>
+            <div><dt data-i18n="r.profit">목표 달성 시 수익</dt><dd id="ps-out-profit">—</dd></div>
+          </dl>
+
+          <div class="rr" id="ps-rr-wrap" hidden>
+            <div class="rr-track" aria-hidden="true">
+              <span class="rr-risk" id="ps-rr-risk"></span>
+              <span class="rr-reward" id="ps-rr-reward"></span>
+            </div>
+            <div class="rr-labels"><span id="ps-rr-risk-label">1R</span><span id="ps-rr-reward-label"></span></div>
+          </div>
+
+          <p class="result-msg" id="ps-msg" data-i18n="msg.enterPosition">잔고·리스크 비중·가격을 입력하면 결과가 표시됩니다.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== 2. AVERAGE DOWN ==================== -->
+    <section class="panel is-active" id="panel-average" role="tabpanel" aria-labelledby="tab-average" tabindex="0">
+      <div class="panel-head">
+        <h2 data-i18n="avg.title">물타기 · 평균단가 계산기</h2>
+        <p data-i18n="avg.sub">보유 중인 물량에 추가 매수를 더해 새 평균단가와 총 수량, 총 투자금을 계산합니다.</p>
+      </div>
+
+      <div class="layout">
+        <form class="card form" id="form-average" novalidate autocomplete="off">
+          <h3 class="form-title" data-i18n="avg.holdings">현재 보유</h3>
+          <div class="row-2">
+            <div class="field">
+              <label for="av-qty" data-i18n="f.holdQty">보유 수량</label>
+              <div class="input-wrap">
+                <input id="av-qty" data-calc="average" data-key="qty" type="text" inputmode="decimal" placeholder="100">
+              </div>
+            </div>
+            <div class="field">
+              <label for="av-avg" data-i18n="f.holdAvg">평균 진입가</label>
+              <div class="input-wrap"><span class="affix pre">$</span>
+                <input id="av-avg" data-calc="average" data-key="avgPrice" type="text" inputmode="decimal" placeholder="50.00">
+              </div>
+            </div>
+          </div>
+
+          <div class="form-title-row">
+            <h3 class="form-title" data-i18n="avg.buys">추가 매수</h3>
+            <div class="segmented segmented-sm" role="group" aria-label="추가 매수 입력 방식" data-i18n-aria="avg.enterBuysBy">
+              <button type="button" class="seg is-active" data-avg-mode="qty" aria-pressed="true" data-i18n="avg.byQty">수량으로</button>
+              <button type="button" class="seg" data-avg-mode="amount" aria-pressed="false" data-i18n="avg.byAmount">금액($)으로</button>
+            </div>
+          </div>
+
+          <div class="lots" id="lots"></div>
+
+          <div class="form-foot">
+            <button type="button" class="btn-add" id="add-lot"><span aria-hidden="true">＋</span> <span data-i18n="avg.addLot">매수 추가</span></button>
+            <button type="button" class="btn-ghost" data-reset="average" data-i18n="common.reset">초기화</button>
+          </div>
+
+          <div class="field field-solo">
+            <label for="av-current"><span data-i18n="f.curPrice">현재가</span> <span class="hint-inline" data-i18n="common.optional">선택</span></label>
+            <div class="input-wrap"><span class="affix pre">$</span>
+              <input id="av-current" data-calc="average" data-key="current" type="text" inputmode="decimal" placeholder="45.00">
+            </div>
+          </div>
+        </form>
+
+        <aside class="card results" aria-live="polite">
+          <div class="result-hero">
+            <span class="rh-label" data-i18n="r.newAvg">새 평균단가</span>
+            <strong class="rh-value" id="av-out-avg">—</strong>
+            <span class="rh-note" id="av-out-avg-note"></span>
+          </div>
+
+          <dl class="result-rows">
+            <div><dt data-i18n="r.totalQty">총 수량</dt><dd id="av-out-qty">—</dd></div>
+            <div><dt data-i18n="r.totalInvested">총 투자금</dt><dd id="av-out-cost">—</dd></div>
+            <div><dt data-i18n="r.addedCost">추가 매수 금액</dt><dd id="av-out-added">—</dd></div>
+            <div><dt data-i18n="r.changeVsOld">기존 평균 대비</dt><dd id="av-out-change">—</dd></div>
+            <div><dt data-i18n="r.vsCurrent">현재가 − 평균단가</dt><dd id="av-out-current">—</dd></div>
+          </dl>
+
+          <p class="result-msg" id="av-msg" data-i18n="msg.enterAverage">보유 물량과 추가 매수를 입력하면 새 평균단가가 표시됩니다.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== 3. PROFIT / LOSS ==================== -->
+    <section class="panel" id="panel-pnl" role="tabpanel" aria-labelledby="tab-pnl" tabindex="0" hidden>
+      <div class="panel-head">
+        <h2 data-i18n="pnl.title">손익 · 수수료 계산</h2>
+        <p data-i18n="pnl.sub">수수료를 뺀 순손익과 투자원금 대비 수익률(ROI), 손익분기 가격을 계산합니다.</p>
+      </div>
+
+      <div class="layout">
+        <form class="card form" id="form-pnl" novalidate autocomplete="off">
+          <div class="segmented" role="group" aria-label="포지션 방향" data-i18n-aria="seg.direction">
+            <button type="button" class="seg is-active" data-dir-group="pnl" data-dir="long" aria-pressed="true" data-i18n="dir.long">롱(매수)</button>
+            <button type="button" class="seg" data-dir-group="pnl" data-dir="short" aria-pressed="false" data-i18n="dir.short">숏(매도)</button>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="pn-entry" data-i18n="f.entry">진입가</label>
+              <div class="input-wrap"><span class="affix pre">$</span>
+                <input id="pn-entry" data-calc="pnl" data-key="entry" type="text" inputmode="decimal" placeholder="100.00">
+              </div>
+            </div>
+            <div class="field">
+              <label for="pn-exit" data-i18n="f.exit">청산가</label>
+              <div class="input-wrap"><span class="affix pre">$</span>
+                <input id="pn-exit" data-calc="pnl" data-key="exit" type="text" inputmode="decimal" placeholder="110.00">
+              </div>
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="pn-qty" data-i18n="f.qty">수량</label>
+              <div class="input-wrap">
+                <input id="pn-qty" data-calc="pnl" data-key="qty" type="text" inputmode="decimal" placeholder="100">
+              </div>
+            </div>
+            <div class="field">
+              <label for="pn-fee" data-i18n="f.fee">수수료 %</label>
+              <div class="input-wrap"><span class="affix post">%</span>
+                <input id="pn-fee" data-calc="pnl" data-key="fee" type="text" inputmode="decimal" placeholder="0.1">
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="pn-feebasis" data-i18n="f.feeBasis">수수료 부과 방식</label>
+            <div class="select-wrap">
+              <select id="pn-feebasis" data-calc="pnl" data-key="feeBasis">
+                <option value="perSide" data-i18n="f.feePerSide">매수·매도 각각 부과</option>
+                <option value="roundTrip" data-i18n="f.feeRoundTrip">왕복 합계 (매수+매도)</option>
+              </select>
+            </div>
+            <p class="form-note" data-i18n="msg.feeHint">보통 증권사는 매 거래마다 수수료를 받습니다. 본인 수수료율을 확인하세요. 고정 수수료와 스프레드는 제외됩니다.</p>
+          </div>
+
+          <div class="form-foot">
+            <button type="button" class="btn-ghost" data-reset="pnl" data-i18n="common.reset">초기화</button>
+          </div>
+        </form>
+
+        <aside class="card results" aria-live="polite">
+          <div class="result-hero">
+            <span class="rh-label" data-i18n="r.net">순손익</span>
+            <strong class="rh-value" id="pn-out-net">—</strong>
+            <span class="rh-note" id="pn-out-net-note"></span>
+          </div>
+
+          <dl class="result-rows">
+            <div><dt data-i18n="r.gross">총손익</dt><dd id="pn-out-gross">—</dd></div>
+            <div><dt data-i18n="r.fees">총 수수료</dt><dd id="pn-out-fees">—</dd></div>
+            <div><dt data-i18n="r.roi">ROI (원금 대비)</dt><dd id="pn-out-roi">—</dd></div>
+            <div><dt data-i18n="r.breakeven">손익분기 청산가</dt><dd id="pn-out-be">—</dd></div>
+          </dl>
+
+          <p class="result-msg" id="pn-msg" data-i18n="msg.enterPnl">진입가·청산가·수량을 입력하면 수수료를 뺀 손익이 표시됩니다.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= AD SLOT 2 (between calculator and article) =================
+         Paste your AdSense <ins> block here after approval, same as AD SLOT 1.
+    ================================================================================ -->
+  </div>
+
+  <article class="wrap article">
+    <h2 data-i18n="art.title">계산 원리</h2>
+
+    <div class="cards-3">
+      <section class="mini-card">
+        <h3 data-i18n="art.posTitle">리스크로 포지션 크기 구하기</h3>
+        <p data-i18n="art.posBody">감수 금액 ÷ (진입가 − 손절가) = 매수 수량. 100달러까지 잃어도 된다고 정했고 손절가가 진입가보다 2달러 아래라면, 50주를 사게 됩니다(포지션 5,000달러). 손익비는 1달러를 걸고 얼마를 벌 수 있는지를 보여줍니다.</p>
+      </section>
+      <section class="mini-card">
+        <h3 data-i18n="art.avgTitle">추가 매수 후 평균단가</h3>
+        <p data-i18n="art.avgBody">총 매입금액 ÷ 총 수량. 50달러에 100주, 40달러에 100주를 샀다면 200주에 9,000달러이므로 새 평균단가는 45달러입니다. 싸게 더 살수록 평균단가는 내려가지만 그만큼 위험에 노출되는 금액도 늘어납니다. 그래서 물타기에는 계획이 필요합니다.</p>
+      </section>
+      <section class="mini-card">
+        <h3 data-i18n="art.pnlTitle">수수료를 뺀 손익</h3>
+        <p data-i18n="art.pnlBody">총손익은 (청산가 − 진입가) × 수량입니다. 수수료는 매수와 매도 양쪽에 부과되므로 사실상 두 번 빠져나갑니다. 그래서 손익분기 가격은 진입가보다 조금 더 멀어지고, 수수료율이 높을수록 그 차이도 커집니다.</p>
+      </section>
+    </div>
+
+    <section class="seo-section">
+      <h2 data-i18n="seo.whatTitle">물타기 계산기란?</h2>
+      <p data-i18n="seo.whatBody">물타기는 보유한 주식이나 코인의 가격이 내렸을 때 더 싼 값에 추가로 사서 평균 매입단가(평단가)를 낮추는 방법입니다. 보유 수량과 평단가, 추가 매수 가격과 수량(또는 금액)을 넣으면 새 평단가와 총 수량, 총 투자금이 바로 계산됩니다. 엑셀 없이 브라우저에서 바로 쓸 수 있습니다.</p>
+
+      <h2 data-i18n="seo.formulaTitle">평단가(물타기) 계산 공식</h2>
+      <p data-i18n="seo.formulaBody">새 평단가 = (보유 수량 × 기존 평단가 + 추가 매수 수량 × 매수 가격) ÷ (보유 수량 + 추가 매수 수량). 예를 들어 50달러에 100주를 들고 있고 40달러에 100주를 더 사면 9,000달러 ÷ 200주 = 45달러가 됩니다. 목표 평단가가 정해져 있다면 필요한 추가 수량은 (보유 수량 × (기존 평단가 − 목표 평단가)) ÷ (목표 평단가 − 매수 가격)입니다. 매수 가격보다 낮은 목표 평단가는 만들 수 없습니다.</p>
+
+      <h2 data-i18n="seo.howTitle">물타기 계산기 사용법</h2>
+      <ol class="seo-list">
+        <li data-i18n="seo.how1">현재 보유 수량과 평균 진입가를 입력합니다.</li>
+        <li data-i18n="seo.how2">추가 매수 가격과 수량을 넣습니다. 금액으로 살 계획이라면 “금액($)으로”를 눌러 투입할 금액을 입력하세요.</li>
+        <li data-i18n="seo.how3">현재가를 넣으면 평단가까지 몇 % 남았는지(또는 평단가보다 얼마나 위인지) 바로 보입니다.</li>
+      </ol>
+
+      <h2 data-i18n="seo.mistakesTitle">자주 하는 실수 3가지</h2>
+      <ul class="seo-list">
+        <li data-i18n="seo.mistake1">평단가가 내려가도 이미 잃은 금액은 줄지 않습니다. 본전까지의 거리만 짧아집니다.</li>
+        <li data-i18n="seo.mistake2">매수 가격보다 낮은 목표 평단가는 만들 수 없습니다. 평단가는 매수한 가격까지만 내려갑니다.</li>
+        <li data-i18n="seo.mistake3">수수료와 세금을 빼면 실제 본전은 계산보다 더 멀어집니다. 손익 계산 탭에 수수료율을 넣어 확인하세요.</li>
+      </ul>
+
+      <h2 data-i18n="seo.cryptoTitle">코인·미국주식(달러)에도 그대로</h2>
+      <p data-i18n="seo.cryptoBody">코인과 달러로 거래하는 해외주식도 가격과 수량만 있으면 같은 방식으로 계산됩니다. 0.0001 BTC나 3.5주 같은 소수점 수량도 8자리까지 표시합니다. 달러 표시는 이름표일 뿐이니 모든 칸을 같은 통화(달러 또는 원)로 입력하세요.</p>
+    </section>
+
+    <h2 data-i18n="art.faqTitle">자주 묻는 질문</h2>
+    <div class="faq">
+      <details>
+        <summary data-i18n="faq.q6">물타기 뜻이 뭔가요?</summary>
+        <p data-i18n="faq.a6">물타기는 주가가 내렸을 때 더 싸게 추가 매수해 평균 매입단가를 낮추는 것을 말합니다. 이미 잃은 손실이 없어지는 것은 아니고, 본전이 되는 가격이 내려갈 뿐입니다.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q7">엑셀 없이 쓸 수 있나요?</summary>
+        <p data-i18n="faq.a7">네. 설치나 엑셀 수식 없이 브라우저에서 바로 계산됩니다. 회원가입도 필요 없고, 입력한 값은 이 브라우저에만 저장됩니다.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q3">물타기는 포지션을 개선하나요?</summary>
+        <p data-i18n="faq.a3">평균단가가 내려가므로 본전까지 오르는 데 필요한 상승폭이 줄어듭니다. 다만 이미 잃은 돈이 줄어드는 것은 아니고 노출은 커집니다. 자산을 보유한 이유가 여전히 유효할 때는 도움이 되지만, 손실을 피하려는 수단으로만 쓴다면 위험합니다.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q1">한 번의 거래에 계좌의 몇 %를 걸어야 하나요?</summary>
+        <p data-i18n="faq.a1">보통 한 거래당 계좌의 0.5~2%를 걸어요. 10%씩 걸면 연속 손실 몇 번으로 회복이 어려워지기 때문입니다. 정답은 전략의 승률과 감당할 수 있는 손실 폭에 따라 달라지니, 기본값은 출발점으로만 보세요.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q2">포지션 금액이 계좌 잔고보다 큰 이유는 무엇인가요?</summary>
+        <p data-i18n="faq.a2">손절 폭이 좁으면 적은 리스크로 큰 포지션을 보유할 수 있습니다. 포지션 금액이 잔고보다 크다면 마진이나 레버리지가 필요하고, 손절가를 뚫고 급하게 움직이면 계획한 금액보다 더 잃을 수 있습니다. 계산기는 포지션을 잔고의 배수로 보여줘 레버리지가 눈에 보이게 합니다.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q4">손익 계산기에서 수수료는 어떻게 적용되나요?</summary>
+        <p data-i18n="faq.a4">증권사가 매수와 매도 양쪽에 수수료를 받는다면(대부분) "매수·매도 각각 부과"를 고르세요. 수수료율이 매수 금액과 매도 금액에 각각 적용됩니다. 입력한 수수료가 왕복 합계라면 "왕복 합계"를 선택하면 되고, 이때는 매수·매도 금액의 평균에 적용됩니다. 고정 수수료와 스프레드는 포함되지 않습니다.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q5">코인이나 다른 통화에도 쓸 수 있나요?</summary>
+        <p data-i18n="faq.a5">네. 가격과 수량만 있으면 되므로 코인, 주식, 선물, 외환 모두 같게 계산됩니다. 달러 표시는 이름표일 뿐이니 모든 칸에 같은 통화로 입력하면 됩니다.</p>
+      </details>
+    </div>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p class="disclaimer" data-i18n="foot.disclaimer">정보와 계산 목적으로만 제공됩니다. 투자 조언이 아닙니다.</p>
+    <p class="footer-meta">
+      <span data-i18n="foot.privacy">추적 없음 · 계정 없음 · 모든 계산은 브라우저에서 실행</span>
+      <span class="dot" aria-hidden="true">·</span>
+      <a href="../privacy.html" data-i18n="foot.privacyLink">개인정보 처리방침</a>
+      <span class="dot" aria-hidden="true">·</span>
+      <a href="../" hreflang="en" lang="en">English</a>
+      <span class="dot" aria-hidden="true">·</span>
+      <span>&copy; <span id="year">2026</span> TradeCalc</span>
+    </p>
+  </div>
+  <!-- ================= AD SLOT 3 (footer) — optional, same as AD SLOT 1 ================= -->
+</footer>
+
+<noscript>
+  <div class="wrap noscript">이 계산기는 JavaScript가 필요합니다. 모든 계산은 브라우저 안에서 실행되며 서버로 전송되지 않습니다.</div>
+</noscript>
+
+<script src="../app.js" defer></script>
+</body>
+</html>

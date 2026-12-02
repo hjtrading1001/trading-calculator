@@ -23,6 +23,10 @@
       'hero.badge2': 'Works offline',
       'hero.badge3': 'Nothing leaves your browser',
 
+      'skip': 'Skip to calculators',
+      'tabs.aria': 'Calculators',
+      'seg.direction': 'Direction',
+
       'tab.position': 'Position Size',
       'tab.average': 'Average Down',
       'tab.pnl': 'Profit / Loss',
@@ -55,12 +59,14 @@
       'msg.leverage': 'Position value is {x}× your balance — that needs margin or leverage.',
       'msg.noTarget': 'Add a target price to see risk : reward.',
 
-      'avg.title': 'Average Down / DCA',
+      'avg.title': 'Average Down / DCA (물타기)',
       'avg.sub': 'Add one or more buys to a position you already hold and see your new average price, total quantity and total invested.',
       'avg.holdings': 'Current holdings',
       'avg.buys': 'New buys',
       'avg.byQty': 'By quantity',
       'avg.byAmount': 'By $ amount',
+      'avg.enterBuysBy': 'Enter buys by',
+      'avg.removeLot': 'Remove this lot',
       'avg.addLot': 'Add another lot',
       'f.holdQty': 'Quantity Held',
       'f.holdAvg': 'Average Entry Price',
@@ -87,7 +93,7 @@
       'f.fee': 'Fee %',
       'f.feeBasis': 'How is the fee charged?',
       'f.feePerSide': 'Per trade — charged on buy and on sell',
-      'f.feeRoundTrip': 'Total round trip (buy + sell)',
+      'f.feeRoundTrip': 'Total for the round trip (buy + sell)',
 
       'r.net': 'Net P&L',
       'r.gross': 'Gross P&L',
@@ -122,18 +128,37 @@
       'art.avgTitle': 'Average price after buying more',
       'art.avgBody': 'Total cost ÷ total quantity. 100 shares at $50 plus 100 shares at $40 is $9,000 for 200 shares, so the new average is $45. Buying more at a lower price lowers the average — but it also puts more money at risk, which is why averaging down needs a plan.',
       'art.pnlTitle': 'Profit after fees',
-      'art.pnlBody': 'Gross profit is (exit − entry) × quantity. Fees are charged on both legs of the trade, so they are subtracted twice. The breakeven price is slightly beyond your entry, and the gap grows with the fee rate.',
+      'art.pnlBody': 'Gross profit is (exit − entry) × quantity. Fees are charged on both legs of the trade, so they are subtracted twice. The breakeven price is slightly better than your entry, and it grows with the fee rate and the position size.',
       'art.faqTitle': 'Frequently asked questions',
       'faq.q1': 'What percentage should I risk per trade?',
-      'faq.a1': 'Many traders risk 0.5–2% of their account on a single trade, because a losing streak at 10% risk is hard to recover from. The right number depends on your strategy and on how much capital you are willing to lose, so treat the default as a starting point, not a rule.',
+      'faq.a1': 'Many traders risk 0.5–2% of their account on a single trade, because a losing streak of a few trades at 10% risk would be hard to recover from. The right number depends on your strategy\'s win rate and on how much of your capital you are willing to lose, so treat the default as a starting point, not a rule.',
       'faq.q2': 'Why does my position value exceed my account balance?',
-      'faq.a2': 'A tight stop means you can hold a large position for a small risk. If the position value is bigger than your balance you need margin or leverage to take it — and a gap through your stop would lose more than you planned. The calculator shows the position as a multiple of your balance so the leverage is visible.',
+      'faq.a2': 'A tight stop means you can hold a large position for a small risk. If the position value is bigger than your balance, you need margin or leverage to take it — and a gap through your stop would lose more than the amount you planned. The calculator shows the position as a multiple of your balance so the leverage is visible.',
       'faq.q3': 'Does averaging down improve my position?',
-      'faq.a3': 'It lowers your average price, so the price has to rise less to get you back to breakeven. It does not reduce the money you have already lost and it increases your exposure. Averaging down works when your reason for owning the asset is still valid; it is dangerous when it is only a way to avoid taking a loss.',
+      'faq.a3': 'It lowers your average price, which means the price has to rise less to get you back to breakeven. It does not reduce the money you have already lost, and it increases your exposure. Averaging down works when your reason for owning the asset is still valid; it is dangerous when it is only a way to avoid taking a loss.',
       'faq.q4': 'How are fees applied in the P&L calculator?',
-      'faq.a4': 'Choose “per trade” if your broker charges the fee on both the buy and the sell (most common): the fee % is applied to the buy value and again to the sell value. Choose “round trip” if your fee figure already covers both sides: it is then applied to the average of the buy and sell value. Fixed commissions and spreads are not included.',
-      'faq.q5': 'Can I use it for crypto and other currencies?',
-      'faq.a5': 'Yes. The math only needs a price and a quantity, so it works the same for coins, shares, futures or FX. The dollar sign is a label — enter amounts in whatever currency you trade in, as long as every field uses the same one.',
+      'faq.a4': 'Choose "per trade" if your broker charges the fee on both the buy and the sell (most common): the fee % is applied to the buy value and again to the sell value. Choose "round trip" if your fee figure already covers both sides together: it is then applied to the average of the buy and sell value. Fixed commissions and spreads are not included.',
+      'faq.q5': 'Can I use it for crypto and for other currencies?',
+      'faq.a5': 'Yes. The math only needs a price and a quantity, so it works the same for coins, shares, futures or FX. The dollar sign is just a label — enter amounts in whatever currency you trade in, as long as every field uses the same one.',
+
+      'seo.whatTitle': 'What is an average down calculator?',
+      'seo.whatBody': 'Averaging down means buying more of a stock or coin after the price falls, so your average entry price goes down. Enter what you already hold at its average price, then the price and quantity (or dollar amount) of each new buy, and this page shows your new average price, total quantity and total invested — instantly, without a spreadsheet.',
+      'seo.formulaTitle': 'The average price formula',
+      'seo.formulaBody': 'New average price = (shares held × old average price + shares bought × buy price) ÷ (shares held + shares bought). Example: 100 shares at $50 plus 100 shares at $40 is $9,000 ÷ 200 shares = $45. If you have a target average price instead, the extra shares you need are (shares held × (old average − target)) ÷ (target − buy price). A target lower than the price you buy at is impossible.',
+      'seo.howTitle': 'How to use it',
+      'seo.how1': 'Enter the quantity you hold and your average entry price.',
+      'seo.how2': 'Add each planned buy by price and quantity — or switch to “by $ amount” and enter the money you want to spend.',
+      'seo.how3': 'Add the current price to see how far it has to rise (or how far above it trades) before you break even.',
+      'seo.mistakesTitle': 'Three common mistakes',
+      'seo.mistake1': 'A lower average price does not shrink the loss you already have — it only shortens the distance back to breakeven.',
+      'seo.mistake2': 'A target average below your buy price cannot be reached; the average can only fall as far as the price you pay.',
+      'seo.mistake3': 'Leaving out fees and tax makes real breakeven further away than the calculator shows — enter your fee rate in the P&L tab.',
+      'seo.cryptoTitle': 'Crypto and US stocks priced in dollars',
+      'seo.cryptoBody': 'The same math works for coins and for overseas stocks priced in dollars: all you need is a price and a quantity. Fractional quantities such as 0.0001 BTC or 3.5 shares are shown to 8 decimals. The dollar sign is only a label — enter every field in one currency.',
+      'faq.q6': 'What does averaging down (물타기) mean?',
+      'faq.a6': '“Mul-tagi” is the Korean word for averaging down: buying more after a fall to lower your average price. It does not erase the loss you already have — it only changes the price at which you are level again.',
+      'faq.q7': 'Can I use it without Excel?',
+      'faq.a7': 'Yes. Everything runs in your browser: no download, no spreadsheet formula to copy, no sign-up. Your last inputs stay in this browser only.',
 
       'foot.disclaimer': 'For informational and calculation purposes only. Not financial advice.',
       'foot.privacy': 'No tracking · No account · All math runs in your browser.',
@@ -141,14 +166,18 @@
     },
 
     ko: {
-      'meta.title': '주식·코인 계산기 — 포지션 크기·물타기·손익',
-      'meta.desc': '주식·코인 무료 계산기. 리스크 기반 포지션 크기와 손익비, 물타기(평균단가), 수수료 반영 손익과 손익분기 가격을 브라우저에서 바로 계산합니다. 회원가입 없이 무료.',
+      'meta.title': '물타기 계산기 · 평단가 계산기 — 주식·코인 포지션·손익',
+      'meta.desc': '주식·코인 물타기 계산기. 평단가(평균단가) 낮추기와 추매 후 새 평단가, 포지션 크기와 손익비, 수수료를 뺀 손익과 손익분기 가격을 브라우저에서 바로 계산합니다. 회원가입 없이 무료.',
 
-      'hero.title': '주식·코인 트레이딩 계산기',
-      'hero.sub': '포지션 크기, 물타기 평균단가, 손익을 브라우저에서 즉시 계산합니다. 무료이고 회원가입이 필요 없습니다.',
+      'hero.title': '물타기 계산기 · 평단가 계산기',
+      'hero.sub': '물타기(추매) 후 새 평단가, 리스크 기반 포지션 크기, 수수료를 뺀 손익과 손익분기 가격을 브라우저에서 바로 계산합니다. 무료이고 회원가입이 필요 없습니다.',
       'hero.badge1': '회원가입 없음',
       'hero.badge2': '오프라인에서도 작동',
       'hero.badge3': '데이터는 브라우저 밖으로 나가지 않음',
+
+      'skip': '계산기로 바로 가기',
+      'tabs.aria': '계산기 선택',
+      'seg.direction': '포지션 방향',
 
       'tab.position': '포지션 크기',
       'tab.average': '물타기',
@@ -188,6 +217,8 @@
       'avg.buys': '추가 매수',
       'avg.byQty': '수량으로',
       'avg.byAmount': '금액($)으로',
+      'avg.enterBuysBy': '추가 매수 입력 방식',
+      'avg.removeLot': '이 매수 삭제',
       'avg.addLot': '매수 추가',
       'f.holdQty': '보유 수량',
       'f.holdAvg': '평균 진입가',
@@ -262,13 +293,37 @@
       'faq.q5': '코인이나 다른 통화에도 쓸 수 있나요?',
       'faq.a5': '네. 가격과 수량만 있으면 되므로 코인, 주식, 선물, 외환 모두 같게 계산됩니다. 달러 표시는 이름표일 뿐이니 모든 칸에 같은 통화로 입력하면 됩니다.',
 
+      'seo.whatTitle': '물타기 계산기란?',
+      'seo.whatBody': '물타기는 보유한 주식이나 코인의 가격이 내렸을 때 더 싼 값에 추가로 사서 평균 매입단가(평단가)를 낮추는 방법입니다. 보유 수량과 평단가, 추가 매수 가격과 수량(또는 금액)을 넣으면 새 평단가와 총 수량, 총 투자금이 바로 계산됩니다. 엑셀 없이 브라우저에서 바로 쓸 수 있습니다.',
+      'seo.formulaTitle': '평단가(물타기) 계산 공식',
+      'seo.formulaBody': '새 평단가 = (보유 수량 × 기존 평단가 + 추가 매수 수량 × 매수 가격) ÷ (보유 수량 + 추가 매수 수량). 예를 들어 50달러에 100주를 들고 있고 40달러에 100주를 더 사면 9,000달러 ÷ 200주 = 45달러가 됩니다. 목표 평단가가 정해져 있다면 필요한 추가 수량은 (보유 수량 × (기존 평단가 − 목표 평단가)) ÷ (목표 평단가 − 매수 가격)입니다. 매수 가격보다 낮은 목표 평단가는 만들 수 없습니다.',
+      'seo.howTitle': '물타기 계산기 사용법',
+      'seo.how1': '현재 보유 수량과 평균 진입가를 입력합니다.',
+      'seo.how2': '추가 매수 가격과 수량을 넣습니다. 금액으로 살 계획이라면 “금액($)으로”를 눌러 투입할 금액을 입력하세요.',
+      'seo.how3': '현재가를 넣으면 평단가까지 몇 % 남았는지(또는 평단가보다 얼마나 위인지) 바로 보입니다.',
+      'seo.mistakesTitle': '자주 하는 실수 3가지',
+      'seo.mistake1': '평단가가 내려가도 이미 잃은 금액은 줄지 않습니다. 본전까지의 거리만 짧아집니다.',
+      'seo.mistake2': '매수 가격보다 낮은 목표 평단가는 만들 수 없습니다. 평단가는 매수한 가격까지만 내려갑니다.',
+      'seo.mistake3': '수수료와 세금을 빼면 실제 본전은 계산보다 더 멀어집니다. 손익 계산 탭에 수수료율을 넣어 확인하세요.',
+      'seo.cryptoTitle': '코인·미국주식(달러)에도 그대로',
+      'seo.cryptoBody': '코인과 달러로 거래하는 해외주식도 가격과 수량만 있으면 같은 방식으로 계산됩니다. 0.0001 BTC나 3.5주 같은 소수점 수량도 8자리까지 표시합니다. 달러 표시는 이름표일 뿐이니 모든 칸을 같은 통화(달러 또는 원)로 입력하세요.',
+      'faq.q6': '물타기 뜻이 뭔가요?',
+      'faq.a6': '물타기는 주가가 내렸을 때 더 싸게 추가 매수해 평균 매입단가를 낮추는 것을 말합니다. 이미 잃은 손실이 없어지는 것은 아니고, 본전이 되는 가격이 내려갈 뿐입니다.',
+      'faq.q7': '엑셀 없이 쓸 수 있나요?',
+      'faq.a7': '네. 설치나 엑셀 수식 없이 브라우저에서 바로 계산됩니다. 회원가입도 필요 없고, 입력한 값은 이 브라우저에만 저장됩니다.',
+
       'foot.disclaimer': '정보와 계산 목적으로만 제공됩니다. 투자 조언이 아닙니다.',
       'foot.privacy': '추적 없음 · 계정 없음 · 모든 계산은 브라우저에서 실행',
       'foot.privacyLink': '개인정보 처리방침'
     }
   };
 
-  var lang = 'en';
+  /* The page's own language comes from <html data-default-lang="ko"> (ko/index.html).
+     The root page is language-neutral and starts in English. Guarded for the
+     headless unit-test run, where there is no document at all. */
+  var PAGE_LANG = (typeof document === 'undefined') ? 'en'
+    : (document.documentElement.getAttribute('data-default-lang') === 'ko' ? 'ko' : 'en');
+  var lang = PAGE_LANG;
   function t(key, vars) {
     var s = (I18N[lang] && I18N[lang][key]) || (I18N.en[key] || key);
     if (vars) {
@@ -581,7 +636,9 @@
       });
     }
     if (data.feeBasis && $('pn-feebasis')) $('pn-feebasis').value = data.feeBasis;
-    if (data.lang && I18N[data.lang]) setLang(data.lang, true);
+    /* A stored preference only applies on the language-neutral root page; a page that
+       declares its own language (the Korean /ko/ page) always opens in that language. */
+    if (data.lang && I18N[data.lang] && PAGE_LANG === 'en') setLang(data.lang, true);
   }
 
   /* ---- language ---- */
@@ -594,6 +651,12 @@
     document.title = t('meta.title');
     var md = document.querySelector('meta[name="description"]');
     if (md) md.setAttribute('content', t('meta.desc'));
+
+    /* aria-labels are attributes, not text, so they carry their own marker. */
+    Array.prototype.forEach.call(document.querySelectorAll('[data-i18n-aria]'), function (el) {
+      var akey = el.getAttribute('data-i18n-aria');
+      if (I18N[lang][akey]) el.setAttribute('aria-label', I18N[lang][akey]);
+    });
 
     Array.prototype.forEach.call(document.querySelectorAll('.lang-btn'), function (b) {
       var on = b.getAttribute('data-lang') === lang;
@@ -872,7 +935,7 @@
       rm.type = 'button';
       rm.className = 'btn-remove';
       rm.setAttribute('data-remove-lot', String(idx));
-      rm.setAttribute('aria-label', 'Remove this lot');
+      rm.setAttribute('aria-label', t('avg.removeLot'));
       rm.innerHTML = '&times;';
       rm.disabled = state.lots.length <= 1;
 

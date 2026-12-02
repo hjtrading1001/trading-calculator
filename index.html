@@ -10,6 +10,9 @@
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#0b1220">
 <link rel="canonical" href="https://hjtrading1001.github.io/trading-calculator/">
+<link rel="alternate" hreflang="en" href="https://hjtrading1001.github.io/trading-calculator/">
+<link rel="alternate" hreflang="ko" href="https://hjtrading1001.github.io/trading-calculator/ko/">
+<link rel="alternate" hreflang="x-default" href="https://hjtrading1001.github.io/trading-calculator/">
 
 <!-- Open Graph / social preview. -->
 <meta property="og:type" content="website">
@@ -79,7 +82,7 @@
 </script>
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to calculators</a>
+<a class="skip-link" href="#main" data-i18n="skip">Skip to calculators</a>
 
 <header class="site-header">
   <div class="wrap header-inner">
@@ -131,7 +134,7 @@
   ==================================================== -->
 
   <div class="wrap">
-    <div class="tabs" role="tablist" aria-label="Calculators">
+    <div class="tabs" role="tablist" aria-label="Calculators" data-i18n-aria="tabs.aria">
       <button type="button" class="tab is-active" role="tab" id="tab-position" aria-selected="true" aria-controls="panel-position" data-tab="position">
         <span class="tab-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg>
@@ -161,7 +164,7 @@
 
       <div class="layout">
         <form class="card form" id="form-position" novalidate autocomplete="off">
-          <div class="segmented" role="group" aria-label="Direction">
+          <div class="segmented" role="group" aria-label="Direction" data-i18n-aria="seg.direction">
             <button type="button" class="seg is-active" data-dir-group="position" data-dir="long" aria-pressed="true" data-i18n="dir.long">Long</button>
             <button type="button" class="seg" data-dir-group="position" data-dir="short" aria-pressed="false" data-i18n="dir.short">Short</button>
           </div>
@@ -262,7 +265,7 @@
 
           <div class="form-title-row">
             <h3 class="form-title" data-i18n="avg.buys">New buys</h3>
-            <div class="segmented segmented-sm" role="group" aria-label="Enter buys by">
+            <div class="segmented segmented-sm" role="group" aria-label="Enter buys by" data-i18n-aria="avg.enterBuysBy">
               <button type="button" class="seg is-active" data-avg-mode="qty" aria-pressed="true" data-i18n="avg.byQty">By quantity</button>
               <button type="button" class="seg" data-avg-mode="amount" aria-pressed="false" data-i18n="avg.byAmount">By $ amount</button>
             </div>
@@ -312,7 +315,7 @@
 
       <div class="layout">
         <form class="card form" id="form-pnl" novalidate autocomplete="off">
-          <div class="segmented" role="group" aria-label="Direction">
+          <div class="segmented" role="group" aria-label="Direction" data-i18n-aria="seg.direction">
             <button type="button" class="seg is-active" data-dir-group="pnl" data-dir="long" aria-pressed="true" data-i18n="dir.long">Long</button>
             <button type="button" class="seg" data-dir-group="pnl" data-dir="short" aria-pressed="false" data-i18n="dir.short">Short</button>
           </div>
@@ -438,6 +441,8 @@
       <span data-i18n="foot.privacy">No tracking · No account · All math runs in your browser.</span>
       <span class="dot" aria-hidden="true">·</span>
       <a href="privacy.html" data-i18n="foot.privacyLink">Privacy</a>
+      <span class="dot" aria-hidden="true">·</span>
+      <a href="ko/" hreflang="ko" lang="ko">한국어</a>
       <span class="dot" aria-hidden="true">·</span>
       <span>&copy; <span id="year">2026</span> TradeCalc</span>
     </p>

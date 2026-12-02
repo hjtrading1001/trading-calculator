@@ -10,7 +10,8 @@ Zero dependencies: no framework, no build step, no CDN. Just HTML, CSS and JavaS
 
 | File | What it is |
 | --- | --- |
-| `index.html` | The calculator page: SEO meta, Open Graph, JSON-LD (WebApplication + FAQ), tabs, three calculators, explainer and FAQ |
+| `index.html` | The English calculator page: SEO meta, hreflang pair, Open Graph, JSON-LD (WebApplication + FAQ), tabs, three calculators, explainer and FAQ |
+| `ko/index.html` | The Korean page served at `/ko/`: same calculators, Korean meta/title/h1 for `물타기 계산기`·`평단가 계산기`, Korean article + FAQ, its own JSON-LD, `hreflang` back to the English page |
 | `style.css` | Fintech-style UI: responsive, light/dark by OS preference, accessible focus states |
 | `app.js` | i18n (EN/KO) + calculation core + UI wiring. The math lives in `window.TradeCalc.core` |
 | `privacy.html` + `legal.css` | Privacy policy (EN + KO) — needed for AdSense approval |
@@ -70,7 +71,8 @@ This copy is published at **https://hjtrading1001.github.io/trading-calculator/*
 
 | Where | What to change |
 | --- | --- |
-| `index.html` | `https://hjtrading1001.github.io/trading-calculator/` in `<link rel="canonical">`, `og:url`, `og:image`, `twitter:image`, and in the JSON-LD `url` |
+| `index.html` | `https://hjtrading1001.github.io/trading-calculator/` in `<link rel="canonical">`, the three `hreflang` links, `og:url`, `og:image`, `twitter:image`, and in the JSON-LD `url` |
+| `ko/index.html` | `https://hjtrading1001.github.io/trading-calculator/ko/` in the same places (canonical, `hreflang`, `og:url`, `og:image`, `twitter:image`, JSON-LD `url`) |
 | `privacy.html` | canonical URL and `hjtrading1001@gmail.com` (two places) |
 | `robots.txt`, `sitemap.xml` | `https://hjtrading1001.github.io/trading-calculator/` |
 | `index.html` | The commented **AD SLOT 1–3** blocks: add the AdSense script in `<head>`, uncomment a slot, put your `ca-pub-…` and `data-ad-slot` |
@@ -103,11 +105,11 @@ Input validation covers: zero/negative prices, stop equal to entry, stop or targ
 ```bash
 pip install quickjs playwright
 python3 -m playwright install chromium-headless-shell
-python3 tests/test_calculators.py        # 108 checks, exit code 0 = all green
+python3 tests/test_calculators.py        # 159 checks, exit code 0 = all green
 python3 tests/make_previews.py           # regenerate the screenshots
 ```
 
-The suite has two layers: hand-computed unit cases for the pure core (`app.js` evaluated in quickjs, no browser), and end-to-end checks in headless Chromium that type into the real fields and assert the rendered output, tab switching, validation messages, the KO/EN toggle, persistence and mobile overflow.
+The suite has three layers: hand-computed unit cases for the pure core (`app.js` evaluated in quickjs, no browser), end-to-end checks in headless Chromium that type into the real fields and assert the rendered output, tab switching, validation messages, the KO/EN toggle, persistence and mobile overflow, and static SEO checks (hreflang pair, canonical, sitemap entries, every relative link/asset resolving, and static copy matching the i18n dictionary so nothing flickers on load).
 
 ## Browser support
 
@@ -125,8 +127,8 @@ MIT — do what you like with it.
 
 ## 한국어 요약
 
-- **구성**: `index.html` + `style.css` + `app.js` 만으로 동작하는 완전 정적 사이트예요. 프레임워크나 빌드 단계가 없습니다.
+- **구성**: `index.html`(영어) + `ko/index.html`(한국어) + `style.css` + `app.js` 만으로 동작하는 완전 정적 사이트예요. 프레임워크나 빌드 단계가 없습니다.
 - **계산기 3종**: ① 리스크 기반 포지션 크기·손익비(롱/숏) ② 물타기 새 평균단가·총 투자금(금액/수량 입력, 매수 여러 건) ③ 수수료 반영 순손익·ROI·손익분기 가격.
 - **무료 배포**: 이 폴더를 GitHub 저장소 루트에 올리고 **Settings → Pages → main / (root)** 로 지정하면 `https://아이디.github.io/저장소이름/` 주소로 바로 열립니다.
 - **배포 전에 바꿀 것**: `https://hjtrading1001.github.io/trading-calculator/` (index·privacy·robots·sitemap에 이미 반영됨), privacy의 이메일(`hjtrading1001@gmail.com`), 그리고 광고를 붙일 때 주석 처리된 **AD SLOT 1~3** 안의 AdSense 코드.
-- **검증**: `python3 tests/test_calculators.py` → 108개 검사 전부 통과(수식 단위 테스트 + 실제 브라우저 E2E).
+- **검증**: `python3 tests/test_calculators.py` → 159개 검사 전부 통과(수식 단위 테스트 + 실제 브라우저 E2E + SEO/링크 검사).
