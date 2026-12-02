@@ -1,0 +1,6 @@
+# robots.txt for TradeCalc
+
+User-agent: *
+Allow: /
+
+Sitemap: https://hjtrading1001.github.io/trading-calculator/sitemap.xml

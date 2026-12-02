@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Average Down Calculator — Stock &amp; Crypto Position Size &amp; P&amp;L</title>
+<meta name="description" content="Free average down calculator for stocks and crypto: your new average price after adding shares, position size with risk/reward, and net profit with fees and breakeven price. Instant, no sign-up, works in your browser.">
+<meta name="keywords" content="average down calculator, stock average calculator, position size calculator, average price calculator, average down calculator crypto, DCA calculator, 물타기 계산기, 평단가 계산기, profit loss calculator, breakeven price calculator, crypto calculator, stock calculator">
+<meta name="author" content="TradeCalc">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0b1220">
+<link rel="canonical" href="https://hjtrading1001.github.io/trading-calculator/">
+
+<!-- Open Graph / social preview. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TradeCalc">
+<meta property="og:title" content="Average Down Calculator — Stock &amp; Crypto Position Size &amp; P&amp;L">
+<meta property="og:description" content="Three free calculators in one page: how many shares to buy for a fixed risk, your new average price after adding to a position, and net profit after fees with the exact breakeven price.">
+<meta property="og:url" content="https://hjtrading1001.github.io/trading-calculator/">
+<meta property="og:image" content="https://hjtrading1001.github.io/trading-calculator/og-image.png">
+<meta property="og:image:alt" content="Screenshot of the TradeCalc position size, average down and profit/loss calculators">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Average Down Calculator — Stock &amp; Crypto Position Size &amp; P&amp;L">
+<meta name="twitter:description" content="Free instant calculators for position sizing, average down (DCA) and profit &amp; loss with fees.">
+<meta name="twitter:image" content="https://hjtrading1001.github.io/trading-calculator/og-image.png">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1220'/%3E%3Cpath d='M12 44l12-14 8 8 14-18' fill='none' stroke='%2334d399' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+
+<!-- Structured data: helps search engines show this as a free web app + FAQ rich results. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "TradeCalc — Average Down, Position Size & P&L Calculator",
+      "url": "https://hjtrading1001.github.io/trading-calculator/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any (web browser)",
+      "browserRequirements": "Requires JavaScript",
+      "description": "Free calculators for stock and crypto traders: position size with risk/reward, average down (DCA) new average price, and profit & loss with fees and breakeven price.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How is position size calculated?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Position size equals your risk amount divided by the distance between your entry price and your stop-loss price. Risk amount is your account balance multiplied by your risk percentage. With $10,000, 1% risk and a $2 stop distance, you risk $100, so the position is 50 shares." }
+        },
+        {
+          "@type": "Question",
+          "name": "How is the new average price calculated when I buy more?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Add up the total cost of every lot (quantity times price) and divide it by the total quantity. If you own 100 shares at $50 and buy 100 more at $40, the total cost is $9,000 for 200 shares, so the new average price is $45." }
+        },
+        {
+          "@type": "Question",
+          "name": "How do fees change my breakeven price?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Fees are charged on both the buy and the sell, so the price has to move a little further than your entry before you break even. The breakeven exit price is the entry price multiplied by (1 + fee rate) divided by (1 − fee rate), where the fee rate is the percentage charged on each trade." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does this calculator work for cryptocurrency?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. The formulas work for any asset with a price and a quantity, including crypto. Use the coin price as the entry, stop or exit price, and enter the number of coins as the quantity. Very small coin prices are shown with up to 8 decimals." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is my data sent anywhere?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Every calculation runs in your browser with plain JavaScript. There is no account, no tracking script and no server. Your last inputs are only saved in your own browser's local storage so they are still there when you come back." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to calculators</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./" aria-label="TradeCalc home">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+        <rect width="48" height="48" rx="12" fill="currentColor" opacity=".1"></rect>
+        <path d="M9 33l9-11 6 6 11-14" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+        <circle cx="35" cy="14" r="3" fill="currentColor"></circle>
+      </svg>
+      <span class="brand-name">TradeCalc</span>
+    </a>
+
+    <div class="lang-switch" role="group" aria-label="Language / 언어">
+      <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false" lang="ko">한국어</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero wrap">
+    <h1 data-i18n="hero.title">Stock &amp; Crypto Trading Calculators</h1>
+    <p class="hero-sub" data-i18n="hero.sub">Position size, average down and profit &amp; loss — calculated instantly, free, and entirely in your browser.</p>
+    <ul class="badges">
+      <li data-i18n="hero.badge1">No sign-up</li>
+      <li data-i18n="hero.badge2">Works offline</li>
+      <li data-i18n="hero.badge3">Nothing leaves your browser</li>
+    </ul>
+  </section>
+
+  <!-- ================= AD SLOT 1 (top) =================
+       Google AdSense: after your site is approved, paste your AdSense script in <head>:
+
+         <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXX"
+                 crossorigin="anonymous"></script>
+
+       and uncomment the block below (replace data-ad-slot with your slot id).
+       It is intentionally commented out so the page never shows an empty box.
+
+  <div class="wrap ad-slot">
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-XXXXXXXXXXXX"
+         data-ad-slot="0000000000"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+  ==================================================== -->
+
+  <div class="wrap">
+    <div class="tabs" role="tablist" aria-label="Calculators">
+      <button type="button" class="tab is-active" role="tab" id="tab-position" aria-selected="true" aria-controls="panel-position" data-tab="position">
+        <span class="tab-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg>
+        </span>
+        <span data-i18n="tab.position">Position Size</span>
+      </button>
+      <button type="button" class="tab" role="tab" id="tab-average" aria-selected="false" aria-controls="panel-average" data-tab="average" tabindex="-1">
+        <span class="tab-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/><path d="M8 6v12"/></svg>
+        </span>
+        <span data-i18n="tab.average">Average Down</span>
+      </button>
+      <button type="button" class="tab" role="tab" id="tab-pnl" aria-selected="false" aria-controls="panel-pnl" data-tab="pnl" tabindex="-1">
+        <span class="tab-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 6.5c0-2-2.2-3-5-3s-5 1-5 3.2S9.4 9.6 12 10.3c2.8.8 5 1.9 5 4.2s-2.2 3.5-5 3.5-5-1.2-5-3.5"/></svg>
+        </span>
+        <span data-i18n="tab.pnl">Profit / Loss</span>
+      </button>
+    </div>
+
+    <!-- ==================== 1. POSITION SIZE ==================== -->
+    <section class="panel is-active" id="panel-position" role="tabpanel" aria-labelledby="tab-position" tabindex="0">
+      <div class="panel-head">
+        <h2 data-i18n="pos.title">Position Size &amp; Risk / Reward</h2>
+        <p data-i18n="pos.sub">Find how many shares or coins to buy so that a stop-out costs only the amount you chose to risk.</p>
+      </div>
+
+      <div class="layout">
+        <form class="card form" id="form-position" novalidate autocomplete="off">
+          <div class="segmented" role="group" aria-label="Direction">
+            <button type="button" class="seg is-active" data-dir-group="position" data-dir="long" aria-pressed="true" data-i18n="dir.long">Long</button>
+            <button type="button" class="seg" data-dir-group="position" data-dir="short" aria-pressed="false" data-i18n="dir.short">Short</button>
+          </div>
+
+          <div class="field">
+            <label for="ps-balance" data-i18n="f.balance">Account Balance</label>
+            <div class="input-wrap"><span class="affix pre">$</span>
+              <input id="ps-balance" data-calc="position" data-key="balance" type="text" inputmode="decimal" placeholder="10,000">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="ps-risk"><span data-i18n="f.riskPct">Risk per Trade</span> <span class="hint-inline" data-i18n="f.riskHint">1–2% is typical</span></label>
+            <div class="input-wrap"><span class="affix post">%</span>
+              <input id="ps-risk" data-calc="position" data-key="riskPct" type="text" inputmode="decimal" placeholder="1">
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="ps-entry" data-i18n="f.entry">Entry Price</label>
+              <div class="input-wrap"><span class="affix pre">$</span>
+                <input id="ps-entry" data-calc="position" data-key="entry" type="text" inputmode="decimal" placeholder="100.00">
+              </div>
+            </div>
+            <div class="field">
+              <label for="ps-stop" data-i18n="f.stop">Stop-Loss Price</label>
+              <div class="input-wrap"><span class="affix pre">$</span>
+                <input id="ps-stop" data-calc="position" data-key="stop" type="text" inputmode="decimal" placeholder="95.00">
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="ps-target"><span data-i18n="f.target">Target Price</span> <span class="hint-inline" data-i18n="common.optional">optional</span></label>
+            <div class="input-wrap"><span class="affix pre">$</span>
+              <input id="ps-target" data-calc="position" data-key="target" type="text" inputmode="decimal" placeholder="115.00">
+            </div>
+          </div>
+
+          <div class="form-foot">
+            <button type="button" class="btn-ghost" data-reset="position" data-i18n="common.reset">Reset</button>
+          </div>
+        </form>
+
+        <aside class="card results" aria-live="polite">
+          <div class="result-hero">
+            <span class="rh-label" data-i18n="r.riskAmount">Risk Amount</span>
+            <strong class="rh-value" id="ps-out-risk">—</strong>
+            <span class="rh-note" id="ps-out-risk-note"></span>
+          </div>
+
+          <dl class="result-rows">
+            <div><dt data-i18n="r.size">Position Size</dt><dd id="ps-out-size">—</dd></div>
+            <div><dt data-i18n="r.value">Position Value</dt><dd id="ps-out-value">—</dd></div>
+            <div><dt data-i18n="r.acctPct">% of Account</dt><dd id="ps-out-pct">—</dd></div>
+            <div><dt data-i18n="r.rr">Risk : Reward</dt><dd id="ps-out-rr">—</dd></div>
+            <div><dt data-i18n="r.profit">Potential Profit</dt><dd id="ps-out-profit">—</dd></div>
+          </dl>
+
+          <div class="rr" id="ps-rr-wrap" hidden>
+            <div class="rr-track" aria-hidden="true">
+              <span class="rr-risk" id="ps-rr-risk"></span>
+              <span class="rr-reward" id="ps-rr-reward"></span>
+            </div>
+            <div class="rr-labels"><span id="ps-rr-risk-label">1R</span><span id="ps-rr-reward-label"></span></div>
+          </div>
+
+          <p class="result-msg" id="ps-msg" data-i18n="msg.enterPosition">Enter your balance, risk % and prices to see the result.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== 2. AVERAGE DOWN ==================== -->
+    <section class="panel" id="panel-average" role="tabpanel" aria-labelledby="tab-average" tabindex="0" hidden>
+      <div class="panel-head">
+        <h2 data-i18n="avg.title">Average Down / DCA (물타기)</h2>
+        <p data-i18n="avg.sub">Add one or more buys to a position you already hold and see your new average price, total quantity and total invested.</p>
+      </div>
+
+      <div class="layout">
+        <form class="card form" id="form-average" novalidate autocomplete="off">
+          <h3 class="form-title" data-i18n="avg.holdings">Current holdings</h3>
+          <div class="row-2">
+            <div class="field">
+              <label for="av-qty" data-i18n="f.holdQty">Quantity Held</label>
+              <div class="input-wrap">
+                <input id="av-qty" data-calc="average" data-key="qty" type="text" inputmode="decimal" placeholder="100">
+              </div>
+            </div>
+            <div class="field">
+              <label for="av-avg" data-i18n="f.holdAvg">Average Entry Price</label>
+              <div class="input-wrap"><span class="affix pre">$</span>
+                <input id="av-avg" data-calc="average" data-key="avgPrice" type="text" inputmode="decimal" placeholder="50.00">
+              </div>
+            </div>
+          </div>
+
+          <div class="form-title-row">
+            <h3 class="form-title" data-i18n="avg.buys">New buys</h3>
+            <div class="segmented segmented-sm" role="group" aria-label="Enter buys by">
+              <button type="button" class="seg is-active" data-avg-mode="qty" aria-pressed="true" data-i18n="avg.byQty">By quantity</button>
+              <button type="button" class="seg" data-avg-mode="amount" aria-pressed="false" data-i18n="avg.byAmount">By $ amount</button>
+            </div>
+          </div>
+
+          <div class="lots" id="lots"></div>
+
+          <div class="form-foot">
+            <button type="button" class="btn-add" id="add-lot"><span aria-hidden="true">＋</span> <span data-i18n="avg.addLot">Add another lot</span></button>
+            <button type="button" class="btn-ghost" data-reset="average" data-i18n="common.reset">Reset</button>
+          </div>
+
+          <div class="field field-solo">
+            <label for="av-current"><span data-i18n="f.curPrice">Current Market Price</span> <span class="hint-inline" data-i18n="common.optional">optional</span></label>
+            <div class="input-wrap"><span class="affix pre">$</span>
+              <input id="av-current" data-calc="average" data-key="current" type="text" inputmode="decimal" placeholder="45.00">
+            </div>
+          </div>
+        </form>
+
+        <aside class="card results" aria-live="polite">
+          <div class="result-hero">
+            <span class="rh-label" data-i18n="r.newAvg">New Average Price</span>
+            <strong class="rh-value" id="av-out-avg">—</strong>
+            <span class="rh-note" id="av-out-avg-note"></span>
+          </div>
+
+          <dl class="result-rows">
+            <div><dt data-i18n="r.totalQty">Total Quantity</dt><dd id="av-out-qty">—</dd></div>
+            <div><dt data-i18n="r.totalInvested">Total Invested</dt><dd id="av-out-cost">—</dd></div>
+            <div><dt data-i18n="r.addedCost">Cost of Added Buys</dt><dd id="av-out-added">—</dd></div>
+            <div><dt data-i18n="r.changeVsOld">Change vs Old Average</dt><dd id="av-out-change">—</dd></div>
+            <div><dt data-i18n="r.vsCurrent">Current Price vs Average</dt><dd id="av-out-current">—</dd></div>
+          </dl>
+
+          <p class="result-msg" id="av-msg" data-i18n="msg.enterAverage">Enter what you hold and at least one new buy to see your new average.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== 3. PROFIT / LOSS ==================== -->
+    <section class="panel" id="panel-pnl" role="tabpanel" aria-labelledby="tab-pnl" tabindex="0" hidden>
+      <div class="panel-head">
+        <h2 data-i18n="pnl.title">Profit / Loss &amp; Fees</h2>
+        <p data-i18n="pnl.sub">Net profit after fees, return on the money you put in, and the exact price you need to break even.</p>
+      </div>
+
+      <div class="layout">
+        <form class="card form" id="form-pnl" novalidate autocomplete="off">
+          <div class="segmented" role="group" aria-label="Direction">
+            <button type="button" class="seg is-active" data-dir-group="pnl" data-dir="long" aria-pressed="true" data-i18n="dir.long">Long</button>
+            <button type="button" class="seg" data-dir-group="pnl" data-dir="short" aria-pressed="false" data-i18n="dir.short">Short</button>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="pn-entry" data-i18n="f.entry">Entry Price</label>
+              <div class="input-wrap"><span class="affix pre">$</span>
+                <input id="pn-entry" data-calc="pnl" data-key="entry" type="text" inputmode="decimal" placeholder="100.00">
+              </div>
+            </div>
+            <div class="field">
+              <label for="pn-exit" data-i18n="f.exit">Exit Price</label>
+              <div class="input-wrap"><span class="affix pre">$</span>
+                <input id="pn-exit" data-calc="pnl" data-key="exit" type="text" inputmode="decimal" placeholder="110.00">
+              </div>
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="pn-qty" data-i18n="f.qty">Quantity</label>
+              <div class="input-wrap">
+                <input id="pn-qty" data-calc="pnl" data-key="qty" type="text" inputmode="decimal" placeholder="100">
+              </div>
+            </div>
+            <div class="field">
+              <label for="pn-fee" data-i18n="f.fee">Fee %</label>
+              <div class="input-wrap"><span class="affix post">%</span>
+                <input id="pn-fee" data-calc="pnl" data-key="fee" type="text" inputmode="decimal" placeholder="0.1">
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="pn-feebasis" data-i18n="f.feeBasis">How is the fee charged?</label>
+            <div class="select-wrap">
+              <select id="pn-feebasis" data-calc="pnl" data-key="feeBasis">
+                <option value="perSide" data-i18n="f.feePerSide">Per trade — charged on buy and on sell</option>
+                <option value="roundTrip" data-i18n="f.feeRoundTrip">Total for the round trip (buy + sell)</option>
+              </select>
+            </div>
+            <p class="form-note" data-i18n="msg.feeHint">Most brokers charge a commission on every trade — check your fee schedule. Fixed commissions and spreads are not included.</p>
+          </div>
+
+          <div class="form-foot">
+            <button type="button" class="btn-ghost" data-reset="pnl" data-i18n="common.reset">Reset</button>
+          </div>
+        </form>
+
+        <aside class="card results" aria-live="polite">
+          <div class="result-hero">
+            <span class="rh-label" data-i18n="r.net">Net P&amp;L</span>
+            <strong class="rh-value" id="pn-out-net">—</strong>
+            <span class="rh-note" id="pn-out-net-note"></span>
+          </div>
+
+          <dl class="result-rows">
+            <div><dt data-i18n="r.gross">Gross P&amp;L</dt><dd id="pn-out-gross">—</dd></div>
+            <div><dt data-i18n="r.fees">Total Fees</dt><dd id="pn-out-fees">—</dd></div>
+            <div><dt data-i18n="r.roi">ROI (on cost)</dt><dd id="pn-out-roi">—</dd></div>
+            <div><dt data-i18n="r.breakeven">Breakeven Exit Price</dt><dd id="pn-out-be">—</dd></div>
+          </dl>
+
+          <p class="result-msg" id="pn-msg" data-i18n="msg.enterPnl">Enter entry, exit and quantity to see your profit or loss after fees.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= AD SLOT 2 (between calculator and article) =================
+         Paste your AdSense <ins> block here after approval, same as AD SLOT 1.
+    ================================================================================ -->
+  </div>
+
+  <article class="wrap article">
+    <h2 data-i18n="art.title">How these calculators work</h2>
+
+    <div class="cards-3">
+      <section class="mini-card">
+        <h3 data-i18n="art.posTitle">Position size from risk</h3>
+        <p data-i18n="art.posBody">Risk amount ÷ (entry − stop) = number of shares. If you can lose $100 and your stop is $2 below entry, you buy 50 shares — a $5,000 position. The risk/reward ratio tells you how much you stand to make for every dollar you risk.</p>
+      </section>
+      <section class="mini-card">
+        <h3 data-i18n="art.avgTitle">Average price after buying more</h3>
+        <p data-i18n="art.avgBody">Total cost ÷ total quantity. 100 shares at $50 plus 100 shares at $40 is $9,000 for 200 shares, so the new average is $45. Buying more at a lower price lowers the average — but it also puts more money at risk, which is why averaging down needs a plan.</p>
+      </section>
+      <section class="mini-card">
+        <h3 data-i18n="art.pnlTitle">Profit after fees</h3>
+        <p data-i18n="art.pnlBody">Gross profit is (exit − entry) × quantity. Fees are charged on both legs of the trade, so they are subtracted twice. The breakeven price is slightly better than your entry, and it grows with the fee rate and the position size.</p>
+      </section>
+    </div>
+
+    <h2 data-i18n="art.faqTitle">Frequently asked questions</h2>
+    <div class="faq">
+      <details>
+        <summary data-i18n="faq.q1">What percentage should I risk per trade?</summary>
+        <p data-i18n="faq.a1">Many traders risk 0.5–2% of their account on a single trade, because a losing streak of a few trades at 10% risk would be hard to recover from. The right number depends on your strategy's win rate and on how much of your capital you are willing to lose, so treat the default as a starting point, not a rule.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q2">Why does my position value exceed my account balance?</summary>
+        <p data-i18n="faq.a2">A tight stop means you can hold a large position for a small risk. If the position value is bigger than your balance, you need margin or leverage to take it — and a gap through your stop would lose more than the amount you planned. The calculator shows the position as a multiple of your balance so the leverage is visible.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q3">Does averaging down improve my position?</summary>
+        <p data-i18n="faq.a3">It lowers your average price, which means the price has to rise less to get you back to breakeven. It does not reduce the money you have already lost, and it increases your exposure. Averaging down works when your reason for owning the asset is still valid; it is dangerous when it is only a way to avoid taking a loss.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q4">How are fees applied in the P&amp;L calculator?</summary>
+        <p data-i18n="faq.a4">Choose "per trade" if your broker charges the fee on both the buy and the sell (most common): the fee % is applied to the buy value and again to the sell value. Choose "round trip" if your fee figure already covers both sides together: it is then applied to the average of the buy and sell value. Fixed commissions and spreads are not included.</p>
+      </details>
+      <details>
+        <summary data-i18n="faq.q5">Can I use it for crypto and for other currencies?</summary>
+        <p data-i18n="faq.a5">Yes. The math only needs a price and a quantity, so it works the same for coins, shares, futures or FX. The dollar sign is just a label — enter amounts in whatever currency you trade in, as long as every field uses the same one.</p>
+      </details>
+    </div>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p class="disclaimer" data-i18n="foot.disclaimer">For informational and calculation purposes only. Not financial advice.</p>
+    <p class="footer-meta">
+      <span data-i18n="foot.privacy">No tracking · No account · All math runs in your browser.</span>
+      <span class="dot" aria-hidden="true">·</span>
+      <a href="privacy.html" data-i18n="foot.privacyLink">Privacy</a>
+      <span class="dot" aria-hidden="true">·</span>
+      <span>&copy; <span id="year">2026</span> TradeCalc</span>
+    </p>
+  </div>
+  <!-- ================= AD SLOT 3 (footer) — optional, same as AD SLOT 1 ================= -->
+</footer>
+
+<noscript>
+  <div class="wrap noscript">These calculators need JavaScript. All calculations run locally in your browser — nothing is sent to a server.</div>
+</noscript>
+
+<script src="app.js" defer></script>
+</body>
+</html>
